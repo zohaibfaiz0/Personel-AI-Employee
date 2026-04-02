@@ -1,0 +1,68 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+
+# Linting and type checking
+.ruff_cache/
+.pyright/
+.mypy_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Git
+.git/
+.gitignore
+
+# Environment and secrets
+.env
+.env.*
+*.key
+*.pem
+*.p12
+
+# Documentation
+docs/
+*.md
+!README.md
+
+# Vault data (mount as volume)
+vault/
+
+# System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.log
+*.lock
+.internal/
+
+# Sessions
+sessions/
+*.session
+
+# History
+history/

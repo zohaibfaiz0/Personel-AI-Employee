@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Employee Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Animated Background Orbs -->
+        <div class="bg-effects" aria-hidden="true">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon-wrap">
+                    <span class="brand-icon">⚡</span>
+                </div>
+                <span class="brand-name">AI Employee</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-item active" href="#" data-view="dashboard">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a class="nav-item" href="#" data-view="pipeline">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                    <span>Pipeline</span>
+                </a>
+                <a class="nav-item" href="#" data-view="activity">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    <span>Activity</span>
+                </a>
+                <a class="nav-item" href="#" data-view="schedules">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Schedules</span>
+                </a>
+                <a class="nav-item" href="#" data-view="settings">
+                    <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div id="ws-status" class="ws-status">
+                    <span class="ws-dot disconnected"></span>
+                    <span id="ws-text">Disconnected</span>
+                </div>
+                <span id="dry-run-badge" class="badge badge-warning">DRY RUN</span>
+            </div>
+        </aside>
+
+        <!-- Main Wrapper -->
+        <div class="main-wrapper">
+            <!-- Top Bar -->
+            <header class="topbar">
+                <div class="topbar-left">
+                    <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle menu">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+                    </button>
+                    <h1 class="page-title" id="page-title">Dashboard</h1>
+                    <span class="topbar-subtitle" id="last-update">Last update: --</span>
+                </div>
+                <div class="topbar-right" id="topbar-actions">
+                    <button class="btn btn-primary btn-glow" onclick="openCreateTaskModal()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Task
+                    </button>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+
+                <!-- ===== DASHBOARD VIEW ===== -->
+                <div class="view active" id="view-dashboard">
+                    <section class="stats-grid">
+                        <div class="stat-card stat-card--blue" data-folder="Inbox">
+                            <div class="stat-card-glow"></div>
+                            <div class="stat-icon-wrap"><span class="stat-icon">📥</span></div>
+                            <div class="stat-info">
+                                <div class="stat-count" id="stat-inbox">0</div>
+                                <div class="stat-label">Inbox</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card--violet" data-folder="Needs_Action">
+                            <div class="stat-card-glow"></div>
+                            <div class="stat-icon-wrap"><span class="stat-icon">⚡</span></div>
+                            <div class="stat-info">
+                                <div class="stat-count" id="stat-needs-action">0</div>
+                                <div class="stat-label">Needs Action</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card--amber" data-folder="Pending_Approval">
+                            <div class="stat-card-glow"></div>
+                            <div class="stat-icon-wrap"><span class="stat-icon">⏳</span></div>
+                            <div class="stat-info">
+                                <div class="stat-count" id="stat-pending">0</div>
+                                <div class="stat-label">Pending Approval</div>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-card--emerald" data-folder="Done">
+                            <div class="stat-card-glow"></div>
+                            <div class="stat-icon-wrap"><span class="stat-icon">✅</span></div>
+                            <div class="stat-info">
+                                <div class="stat-count" id="stat-done">0</div>
+                                <div class="stat-label">Done</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="two-column">
+                        <div class="column">
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2><span class="header-dot dot-amber"></span>Approval Queue</h2>
+                                    <span class="card-count" id="approval-count">0</span>
+                                </div>
+                                <div class="card-body" id="approval-queue">
+                                    <p class="empty-state"><span class="empty-icon">📭</span>No pending approvals</p>
+                                </div>
+                            </section>
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2><span class="header-dot dot-emerald"></span>System Health</h2>
+                                </div>
+                                <div class="card-body">
+                                    <table class="health-table" id="system-health">
+                                        <thead><tr><th>Component</th><th>Status</th><th>Last Seen</th></tr></thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="column">
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2><span class="header-dot dot-indigo"></span>Pipeline View</h2>
+                                    <button class="card-link" onclick="switchView('pipeline')">View All →</button>
+                                </div>
+                                <div class="card-body pipeline" id="pipeline-view">
+                                    <p class="empty-state"><span class="empty-icon">📂</span>No pipeline data</p>
+                                </div>
+                            </section>
+                            <section class="card">
+                                <div class="card-header">
+                                    <h2><span class="header-dot dot-cyan"></span>Recent Activity</h2>
+                                    <button class="card-link" onclick="switchView('activity')">View All →</button>
+                                </div>
+                                <div class="card-body activity-feed" id="recent-activity">
+                                    <p class="empty-state"><span class="empty-icon">🕐</span>No recent activity</p>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <section class="quick-actions">
+                        <button class="btn btn-secondary" onclick="triggerCEOBriefing()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            CEO Briefing
+                        </button>
+                        <button class="btn btn-secondary" onclick="openResearchModal()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                            Research
+                        </button>
+                    </section>
+                </div>
+
+                <!-- ===== PIPELINE VIEW ===== -->
+                <div class="view" id="view-pipeline">
+                    <div class="view-header">
+                        <div class="view-header-left">
+                            <h2>Pipeline</h2>
+                            <span class="view-subtitle" id="pipeline-total">0 tasks across all folders</span>
+                        </div>
+                        <div class="view-header-right">
+                            <div class="search-box">
+                                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                                <input type="text" id="pipeline-search" placeholder="Search tasks..." oninput="filterPipeline(this.value)">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="pipeline-full" id="pipeline-view-full">
+                        <p class="empty-state"><span class="empty-icon">📂</span>No pipeline data</p>
+                    </div>
+                </div>
+
+                <!-- ===== ACTIVITY VIEW ===== -->
+                <div class="view" id="view-activity">
+                    <div class="view-header">
+                        <div class="view-header-left">
+                            <h2>Activity Log</h2>
+                            <span class="view-subtitle" id="activity-total">0 events</span>
+                        </div>
+                        <div class="view-header-right">
+                            <div class="filter-chips">
+                                <button class="chip active" data-filter="all" onclick="filterActivity('all', this)">All</button>
+                                <button class="chip" data-filter="success" onclick="filterActivity('success', this)">
+                                    <span class="chip-dot dot-emerald"></span>Success
+                                </button>
+                                <button class="chip" data-filter="failure" onclick="filterActivity('failure', this)">
+                                    <span class="chip-dot dot-rose"></span>Failure
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <section class="card full-card">
+                        <div class="card-body activity-feed" id="activity-view-full">
+                            <p class="empty-state"><span class="empty-icon">🕐</span>No activity recorded</p>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ===== SCHEDULES VIEW ===== -->
+                <div class="view" id="view-schedules">
+                    <div class="view-header">
+                        <div class="view-header-left">
+                            <h2>Schedules</h2>
+                            <span class="view-subtitle" id="schedules-total">0 schedules configured</span>
+                        </div>
+                    </div>
+                    <section class="card full-card">
+                        <div class="card-body">
+                            <table class="schedules-table" id="schedules-table-full">
+                                <thead>
+                                    <tr>
+                                        <th>Schedule</th>
+                                        <th>Type</th>
+                                        <th>Next Run</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- ===== SETTINGS VIEW ===== -->
+                <div class="view" id="view-settings">
+                    <div class="view-header">
+                        <div class="view-header-left">
+                            <h2>Settings</h2>
+                            <span class="view-subtitle">System configuration &amp; status</span>
+                        </div>
+                    </div>
+                    <div class="settings-grid">
+                        <section class="card settings-card">
+                            <div class="card-header">
+                                <h2><span class="header-dot dot-emerald"></span>Connection</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-label">WebSocket</div>
+                                        <div class="setting-desc">Real-time connection to the server</div>
+                                    </div>
+                                    <div id="settings-ws-status" class="ws-status">
+                                        <span class="ws-dot disconnected"></span>
+                                        <span id="settings-ws-text">Disconnected</span>
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-label">Server</div>
+                                        <div class="setting-desc" id="settings-server-url">--</div>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm" onclick="reconnectWS()">Reconnect</button>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card settings-card">
+                            <div class="card-header">
+                                <h2><span class="header-dot dot-amber"></span>Mode</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-label">Execution Mode</div>
+                                        <div class="setting-desc">Controls whether actions are actually performed</div>
+                                    </div>
+                                    <span id="settings-mode-badge" class="badge badge-warning">DRY RUN</span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="card settings-card">
+                            <div class="card-header">
+                                <h2><span class="header-dot dot-indigo"></span>System Health</h2>
+                            </div>
+                            <div class="card-body">
+                                <table class="health-table" id="settings-health-table">
+                                    <thead><tr><th>Component</th><th>Status</th><th>Last Seen</th></tr></thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <section class="card settings-card">
+                            <div class="card-header">
+                                <h2><span class="header-dot dot-violet"></span>About</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-label">AI Employee Dashboard</div>
+                                        <div class="setting-desc">v1.0.0 — Autonomous task processing system</div>
+                                    </div>
+                                </div>
+                                <div class="setting-row">
+                                    <div class="setting-info">
+                                        <div class="setting-label">Refresh Data</div>
+                                        <div class="setting-desc">Force a full data reload from the server</div>
+                                    </div>
+                                    <button class="btn btn-secondary btn-sm" onclick="fetchInitialState(); showToast('Data refreshed', 'success')">Refresh</button>
+                                </div>
+                            </div>
+                        </section>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Task Detail Modal -->
+    <div id="task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Task Details</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Create Task Modal -->
+    <div id="create-task-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Task</h3>
+                <button class="modal-close" onclick="closeCreateTaskModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="create-task-form" onsubmit="submitCreateTask(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="task-type">Type</label>
+                            <select id="task-type" name="type" required>
+                                <option value="manual">Manual</option>
+                                <option value="email">Email</option>
+                                <option value="research">Research</option>
+                                <option value="linkedin_post">LinkedIn Post</option>
+                                <option value="twitter_post">Twitter Post</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-priority">Priority</label>
+                            <select id="task-priority" name="priority">
+                                <option value="low">Low</option>
+                                <option value="medium" selected>Medium</option>
+                                <option value="high">High</option>
+                                <option value="critical">Critical</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-domain">Domain</label>
+                        <select id="task-domain" name="domain">
+                            <option value="business">Business</option>
+                            <option value="personal">Personal</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="task-subject">Subject</label>
+                        <input type="text" id="task-subject" name="subject" required placeholder="What needs to be done?">
+                    </div>
+                    <div class="form-group">
+                        <label for="task-body">Description</label>
+                        <textarea id="task-body" name="body" rows="4" placeholder="Add details…"></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeCreateTaskModal()">Cancel</button>
+                        <button type="submit" class="btn btn-primary btn-glow">Create Task</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container"></div>
+
+    <script src="/static/js/websocket.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

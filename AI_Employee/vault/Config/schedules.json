@@ -1,0 +1,162 @@
+{
+  "schedules": [
+    {
+      "id": "weekly-ceo-briefing",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "monday",
+        "hour": 8,
+        "minute": 0
+      },
+      "task": {
+        "type": "ceo_briefing",
+        "description": "Generate weekly CEO briefing with system health, task completion, and financial summary",
+        "priority": "high",
+        "period": "week"
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "weekly-accounting-audit",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "monday",
+        "hour": 9,
+        "minute": 0
+      },
+      "task": {
+        "type": "accounting_audit",
+        "description": "Review weekly accounting entries and generate financial summary",
+        "priority": "high"
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "linkedin-weekly-post",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "tuesday",
+        "hour": 10,
+        "minute": 0
+      },
+      "task": {
+        "type": "linkedin_post",
+        "description": "Draft LinkedIn post about business growth and insights",
+        "priority": "medium",
+        "template": "Share an insight about business growth, entrepreneurship, or lessons learned. Keep it authentic and valuable. Focus on providing value to your professional network."
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "twitter-weekly-post",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "wednesday",
+        "hour": 11,
+        "minute": 0
+      },
+      "task": {
+        "type": "twitter_post",
+        "description": "Draft Twitter/X post for weekly engagement",
+        "priority": "medium",
+        "template": "Share a quick tip, insight, or engaging question. Keep it under 280 characters. Make it shareable and conversational."
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "twitter-daily-summary",
+      "enabled": true,
+      "schedule": {
+        "type": "daily",
+        "hour": 18,
+        "minute": 0
+      },
+      "task": {
+        "type": "twitter_summary",
+        "description": "Generate daily summary of Twitter activity",
+        "priority": "low"
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "facebook-weekly-post",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "thursday",
+        "hour": 10,
+        "minute": 0
+      },
+      "task": {
+        "type": "facebook_post",
+        "description": "Draft Facebook page post for weekly engagement",
+        "priority": "medium",
+        "template": "Share an engaging update about business activities, company news, or industry insights. Include a question to drive engagement. Suggest an image to accompany the post."
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "instagram-weekly-post",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "friday",
+        "hour": 11,
+        "minute": 0
+      },
+      "task": {
+        "type": "instagram_post",
+        "description": "Draft Instagram post with caption and hashtags",
+        "priority": "medium",
+        "template": "Create an engaging Instagram caption with relevant hashtags. Focus on visual storytelling and brand personality. Include an image suggestion that complements the caption."
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "social-weekly-summary",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "friday",
+        "hour": 16,
+        "minute": 0
+      },
+      "task": {
+        "type": "social_summary",
+        "description": "Generate cross-platform social media summary for the week",
+        "priority": "medium"
+      },
+      "last_run": null,
+      "next_run": null
+    },
+    {
+      "id": "monthly-business-review",
+      "enabled": true,
+      "schedule": {
+        "type": "weekly",
+        "day": "sunday",
+        "hour": 20,
+        "minute": 0
+      },
+      "task": {
+        "type": "research",
+        "description": "Monthly business review research - market trends and competitive analysis",
+        "priority": "high",
+        "request": "Research current market trends and competitive landscape for our industry. Focus on actionable insights for strategic planning."
+      },
+      "last_run": null,
+      "next_run": null
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+"""Markdown utilities for YAML frontmatter parsing and generation."""
+
+import logging
+from typing import Any
+import yaml
+from ai_employee.exceptions import VaultError
+
+logger = logging.getLogger(__name__)
+
+def parse_frontmatter(content: str) -> tuple[dict[str, Any], str]: ...
+def generate_frontmatter(metadata: dict[str, Any], body: str) -> str: ...
+def update_frontmatter(content: str, updates: dict[str, Any]) -> str: ...
+def validate_required_fields(metadata: dict[str, Any], required: list[str]) -> list[str]: ...

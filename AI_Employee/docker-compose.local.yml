@@ -1,0 +1,55 @@
+# AI Employee Local Agent Docker Compose Override
+# Run alongside Cloud agent for multi-agent setup
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up -d
+#
+# This adds a local agent that connects to the same vault and Odoo instance
+
+services:
+  # ==========================================================================
+  # Local AI Employee Agent
+  # ==========================================================================
+  ai-employee-local:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ai-employee-local
+    environment:
+      - AGENT_MODE=local
+      - AGENT_ID=local-docker-01
+      - VAULT_PATH=/app/vault
+      - DRY_RUN=${DRY_RUN:-true}
+      - VAULT_GIT_SYNC=${VAULT_GIT_SYNC:-false}
+      - VAULT_GIT_REMOTE=${VAULT_GIT_REMOTE:-}
+      - VAULT_GIT_BRANCH=${VAULT_GIT_BRANCH:-main}
+      - LLM_COMMAND=${LLM_COMMAND:-echo 'No LLM configured'}
+      # Odoo integration (same as cloud)
+      - ODOO_URL=http://odoo:8069
+      - ODOO_DATABASE=odoo
+      - ODOO_USERNAME=admin
+      - ODOO_PASSWORD=admin
+      - ODOO_MOCK_MODE=${ODOO_MOCK_MODE:-true}
+      # Social media mocks
+      - TWITTER_MOCK_MODE=${TWITTER_MOCK_MODE:-true}
+      - META_MOCK_MODE=${META_MOCK_MODE:-true}
+      - WHATSAPP_MOCK_MODE=${WHATSAPP_MOCK_MODE:-true}
+      # Web dashboard on different port
+      - WEB_DASHBOARD=true
+      - WEB_DASHBOARD_PORT=8502
+      # Gmail for local agent (has secrets)
+      - GMAIL_ENABLED=${GMAIL_ENABLED:-false}
+    ports:
+      - "8502:8502"
+    volumes:
+      # Share vault with cloud agent
+      - vault-data:/app/vault
+      # SSH key for Git sync
+      - ${SSH_KEY_PATH:-~/.ssh}:/root/.ssh:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8502/api/agent/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

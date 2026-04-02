@@ -1,0 +1,16 @@
+# Env files (except .env.example)
+.env
+.env.local
+.env.*.local
+.env.gmail
+!.env.example
+
+# Credentials (secrets)
+credentials.json
+
+# Cache
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*$py.class

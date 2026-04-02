@@ -1,0 +1,31 @@
+# Odoo Dockerfile for AI Employee
+# Thin wrapper around official Odoo image with custom configuration
+#
+# This Dockerfile creates a custom Odoo image pre-configured for
+# integration with the AI Employee system.
+#
+# Build: docker build -t ai-employee-odoo:latest -f Dockerfile.odoo .
+# Run:   docker run -p 8069:8069 ai-employee-odoo:latest
+
+FROM odoo:19
+
+# Switch to root for configuration
+USER root
+
+# Create custom addons directory
+RUN mkdir -p /mnt/extra-addons/ai_employee && \
+    chown -R odoo:odoo /mnt/extra-addons
+
+# Copy custom Odoo configuration
+COPY odoo.conf /etc/odoo/odoo.conf
+
+# Copy custom addons (if any)
+# COPY addons/ /mnt/extra-addons/ai_employee/
+
+# Switch back to odoo user
+USER odoo
+
+# Expose ports
+# 8069: Main web interface
+# 8072: Longpolling (WebSocket for real-time updates)
+EXPOSE 8069 8072
